@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>CSC Computer Education Center | Thirukazhukundram - Computer Training Institute</title>
+    <meta name="description" content="Join CSC Computer Education Center, next to VS High School and opposite Arasadi Vinayakar Temple, Thirukazhukundram – 603109. Quality computer courses including MS Office, Tally, DTP, Programming, Web Designing & more at affordable fees.">
+    <meta name="keywords" content="CSC Computer Education Center, Computer Training Thirukazhukundram, MS Office, Tally, Programming, Web Designing, Computer Institute Near VS School">
+    <meta name="author" content="CSC Computer Education Center">
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#1E2266',
+                            900: '#2E3192',
+                            800: '#3B3FA8',
+                            700: '#4A4FC2',
+                        },
+                        brand: {
+                            blue: '#2E3192',
+                            royal: '#3B3FA8',
+                            cyan: '#F59E0B',
+                            gold: '#FFF200',
+                            amber: '#FACC15',
+                            emerald: '#16A34A',
+                            violet: '#D97706',
+                            soft: '#FFFBEB',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar & Subtle UI Enhancements */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FEFCE8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #EAB308;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #CA8A04;
+        }
+        .hero-pattern {
+            background: linear-gradient(135deg, #FFF200 0%, #FDE047 38%, #FEF9C3 75%, #FFFFFF 100%);
+            position: relative;
+        }
+        .hero-pattern::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(46, 49, 146, 0.12) 1.5px, transparent 1.5px);
+            background-size: 26px 26px;
+            pointer-events: none;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+        }
+        .gradient-border-top {
+            position: relative;
+        }
+        .gradient-border-top::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #FACC15, #FFF200, #F59E0B, #2E3192);
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+        }
+        /* Site-wide layout guard: prevent horizontal overflow and keep the CSC theme edge-to-edge. */
+        html {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip;
+            scroll-padding-top: 100px;
+            background: #fffbea;
+        }
+        body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip;
+            background-color: #fffbea;
+            background-image: radial-gradient(ellipse at top left, rgba(255, 242, 0, .14), transparent 42%),
+                              radial-gradient(ellipse at top right, rgba(46, 49, 146, .08), transparent 38%),
+                              linear-gradient(180deg, #fffdf2 0%, #fffbea 48%, #f7f8ff 100%);
+            background-attachment: fixed;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        img, video, iframe, canvas, svg { max-width: 100%; }
+        section, header, footer, main, nav { min-width: 0; }
+        /* Header layout: keep branding on its own row and boxed navigation below it. */
+        header > div:first-child > div:first-child {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            height: auto;
+            min-height: 5rem;
+            padding-top: .65rem;
+            padding-bottom: .65rem;
+            row-gap: .75rem;
+        }
+        #desktop-navigation {
+            display: none;
+        }
+        #desktop-navigation a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .3rem;
+            padding: .65rem .8rem;
+            border: 1px solid rgba(46, 49, 146, .18);
+            border-radius: .7rem;
+            background: rgba(255,255,255,.96);
+            line-height: 1.2;
+            white-space: nowrap;
+            text-align: center;
+            transition: background-color .2s ease, color .2s ease, box-shadow .2s ease, border-color .2s ease;
+        }
+        #desktop-navigation a:hover,
+        #desktop-navigation a.active-nav-link {
+            color: #2E3192 !important;
+            background: #FFF200;
+            border-color: #EAB308;
+            box-shadow: 0 3px 0 rgba(234, 179, 8, .35);
+        }
+        @media (min-width: 1280px) {
+            #desktop-navigation {
+                display: flex;
+                order: 3;
+                flex: 1 0 100%;
+                width: 100%;
+                min-width: 0;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: .45rem;
+                white-space: normal;
+                padding-top: .15rem;
+            }
+            #mobile-menu-btn { display: none !important; }
+            #mobile-menu { display: none !important; }
+            #desktop-cta { display: none !important; }
+        }
+        @media (max-width: 1279px) {
+            #mobile-menu-btn { display: inline-flex !important; }
+            #desktop-cta { display: none !important; }
+        }
+        @media (max-width: 640px) {
+            header > div:first-child > div:first-child { min-height: 4.5rem; }
+            #desktop-navigation { display: none !important; }
+            body { background-attachment: scroll; }
+        }
+        
+        #mobile-menu a.active-nav-link {
+            color: #2E3192 !important;
+            background: #FFF200;
+            border: 1px solid #EAB308;
+        }
+        @media (max-width: 1279px) {
+            #mobile-menu-btn { display: inline-flex !important; }
+        }
+        @media (min-width: 1536px) {
+            #mobile-menu-btn { display: none !important; }
+        }
+        @media (max-width: 640px) {
+            body { background-attachment: scroll; }
+        }
+        
+        @media (min-width: 1536px) {
+            #mobile-menu { display: none !important; }
+            #desktop-cta { display: flex !important; }
+        }
+        @media (max-width: 1535px) {
+            #desktop-cta { display: none !important; }
+        }
+
+    </style>
+</head>
+<body class="bg-gradient-to-b from-white via-amber-50/40 to-white text-slate-900 antialiased selection:bg-[#FFF200] selection:text-[#2E3192]">
+
+    <!-- Top Quick Contact Bar -->
+    <div class="bg-[#FFF200] text-[#2E3192] text-xs sm:text-sm py-2.5 px-4 border-b-2 border-amber-400/70 font-semibold">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-4">
+                <span class="flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-[#2E3192] shrink-0"></i>
+                    <span>CSC Computer Education, next to VS High School, opposite Arasadi Vinayakar Temple, Thirukazhukundram – 603109</span>
+                </span>
+            </div>
+            <div class="flex items-center space-x-4 ml-auto">
+                <a href="tel:+917448384096" class="flex items-center gap-1.5 bg-white/90 hover:bg-white text-[#2E3192] px-3 py-1 rounded-full shadow-sm transition font-bold">
+                    <i data-lucide="phone-call" class="w-3.5 h-3.5 text-amber-600"></i>
+                    <span>+91 74483 84096</span>
+                </a>
+                <a href="tel:+918056921439" class="flex items-center gap-1.5 bg-white/90 hover:bg-white text-[#2E3192] px-3 py-1 rounded-full shadow-sm transition font-bold">
+                    <i data-lucide="phone-call" class="w-3.5 h-3.5 text-amber-600"></i>
+                    <span>+91 80569 21439</span>
+                </a>
+                <span class="hidden sm:inline text-amber-600">|</span>
+                <button onclick="toggleAdminModal()" class="flex items-center gap-1 text-[#2E3192] hover:underline transition font-bold" title="Manage Courses & Offers">
+                    <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                    <span id="admin-status-badge">Admin Mode: Off</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-md shadow-amber-500/10 border-b-2 border-amber-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Custom SVG Recreation of the Official CSC Logo -->
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="relative h-14 w-auto rounded-xl overflow-hidden shadow-md border border-amber-300/80 group-hover:shadow-blue-500/20 transition-all duration-300 shrink-0 bg-[#FFF200]">
+                        <svg class="h-14 w-auto" viewBox="0 0 340 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CSC Computer Software College Thirukazhukundram Logo">
+                            <!-- Yellow & Diagonal Light Cream Background -->
+                            <rect width="340" height="220" fill="#FFF200"/>
+                            <polygon points="0,35 280,220 0,220" fill="#FFFDF0"/>
+                            <polygon points="0,35 340,185 340,220 280,220" fill="#FFF9B8"/>
+
+                            <!-- Overlapping Dark Blue Cloud/Circle Backing for CSC -->
+                            <circle cx="96" cy="84" r="52" fill="#2E3192"/>
+                            <circle cx="170" cy="78" r="52" fill="#2E3192"/>
+                            <circle cx="244" cy="84" r="52" fill="#2E3192"/>
+
+                            <!-- Bold Yellow "CSC" Letters with Dark Blue Stroke -->
+                            <text x="170" y="106" text-anchor="middle" font-family="Arial Black, Plus Jakarta Sans, sans-serif" font-weight="900" font-size="94" letter-spacing="-4" fill="#FFF200" stroke="#2E3192" stroke-width="5" paint-order="stroke">CSC</text>
+
+                            <!-- Subtitle Text Lines -->
+                            <text x="170" y="152" text-anchor="middle" font-family="Arial, Inter, sans-serif" font-weight="900" font-size="16.5" letter-spacing="0.4" fill="#2E3192">COMPUTER SOFTWARE COLLEGE</text>
+                            <text x="170" y="172" text-anchor="middle" font-family="Arial, Inter, sans-serif" font-weight="700" font-size="14" fill="#231F20">An ISO 9001 : 2015 Certified Institution</text>
+                            <text x="170" y="203" text-anchor="middle" font-family="Arial Black, Plus Jakarta Sans, sans-serif" font-weight="900" font-size="22" letter-spacing="0.8" fill="#2E3192">THIRUKAZHUKUNDRAM</text>
+                        </svg>
+                    </div>
+                    <div class="hidden sm:block">
+                        <span class="block font-heading font-extrabold text-base sm:text-lg lg:text-xl tracking-tight text-[#2E3192] leading-tight whitespace-nowrap">CSC COMPUTER EDUCATION</span>
+                        <span class="block text-[11px] font-extrabold tracking-wider text-amber-600 uppercase mt-1 whitespace-nowrap">ISO 9001:2015</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav id="desktop-navigation" class="items-center text-sm font-bold text-slate-800" aria-label="Main navigation">
+                    <a href="#home" class="hover:text-amber-600 transition py-2">Home</a>
+                    <a href="#about" class="hover:text-amber-600 transition py-2">About Us</a>
+                    <a href="#courses" class="hover:text-amber-600 transition py-2">Our Courses</a>
+                    <a href="#branches" class="hover:text-amber-600 transition py-2">Find a Branch</a>
+                    <a href="#kids-courses" class="hover:text-amber-600 transition py-2">Kids Courses</a>
+                    <a href="#reviews" class="hover:text-amber-600 transition py-2">Reviews</a>
+                    <a href="#prospectus" class="hover:text-amber-600 transition py-2">Prospectus</a>
+                    <a href="#sat-scholarship" class="hover:text-amber-600 transition py-2">SAT Scholarship</a>
+                    <a href="#offers" class="hover:text-amber-600 transition py-2 flex items-center gap-1.5">
+                        <span>Special Offers</span>
+                        <span class="px-2 py-0.5 text-[10px] font-extrabold bg-[#FFF200] border border-amber-400 text-[#2E3192] rounded-full shadow-sm">HOT</span>
+                    </a>
+                    <a href="#why-csc" class="hover:text-amber-600 transition py-2">Why CSC?</a>
+                    <a href="#promo-video" class="hover:text-amber-600 transition py-2">Home Video</a>
+                    <a href="#gallery" class="hover:text-amber-600 transition py-2">Gallery</a>
+                    <a href="#contact" class="hover:text-amber-600 transition py-2">Contact Us</a>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div id="desktop-cta" class="hidden xl:flex items-center gap-3">
+                    <a href="#contact" class="inline-flex items-center gap-2 bg-[#FFF200] hover:bg-amber-300 text-[#2E3192] border-2 border-amber-400 text-sm font-extrabold px-5 py-2.5 rounded-xl shadow-md shadow-amber-400/25 transition-all hover:-translate-y-0.5">
+                        <span>Admission Enquiry</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Navigation" class="lg:hidden p-2.5 rounded-xl text-[#2E3192] bg-amber-100 hover:bg-amber-200 focus:outline-none">
+                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden bg-white border-t border-amber-200 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#home" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-800 hover:bg-amber-50 hover:text-[#2E3192]">Home</a>
+            <a href="#about" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-800 hover:bg-amber-50 hover:text-[#2E3192]">About Us</a>
+            <a href="#courses" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-800 hover:bg-amber-50 hover:text-[#2E3192]">Our Courses</a>
+            <a href="#branches" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-800 hover:bg-amber-50 hover:text-[#2E3192]">Find a Branch</a>
+            <a href="#kids-courses" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-800 hover:bg-amber-50 hover:text-[#2E3192]">Kids Courses</a>
+            <a href="#reviews" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-800 hover:bg-amber-50 hover:text-[#2E3192]">Reviews</a>
+            <a href="#prospectus" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-800 hover:bg-amber-50 hover:text-[#2E3192]">Prospectus PDF</a>
+            <a href="#sat-scholarship" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-800 hover:bg-amber-50 hover:text-[#2E3192]">SAT Scholarship</a>
+            <a href="#offers" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-800 hover:bg-amber-50 hover:text-[#2E3192]">Special Offers</a>
+            <a href="#why-csc" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-800 hover:bg-amber-50 hover:text-[#2E3192]">Why Choose CSC?</a>
+            <a href="#gallery" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-800 hover:bg-amber-50 hover:text-[#2E3192]">Gallery</a>
+            <a href="#contact" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-bold text-slate-800 hover:bg-amber-50 hover:text-[#2E3192]">Contact Us</a>
+            <div class="pt-3 grid grid-cols-2 gap-3">
+                <a href="tel:+917448384096" class="flex items-center justify-center gap-2 bg-[#FFF200] border border-amber-400 text-[#2E3192] font-extrabold py-3 rounded-xl text-sm">
+                    <i data-lucide="phone" class="w-4 h-4"></i> Call Now
+                </a>
+                <a href="https://wa.me/917448384096?text=Hello%20CSC%20Computer%20Education%20Center,%20I%20would%20like%20to%20enquire%20about%20computer%20courses." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-emerald-600 text-white font-bold py-3 rounded-xl text-sm">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION (YELLOW & WHITE THEME) -->
+    <section id="home" class="hero-pattern relative overflow-hidden text-slate-900 pt-14 pb-20 lg:pt-24 lg:pb-28 border-b-2 border-amber-300">
+        <!-- Decorative Warm Yellow & White Glows -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-white/70 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -left-24 w-80 h-80 bg-amber-400/30 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Text Column -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-amber-400 text-[#2E3192] text-xs sm:text-sm font-extrabold mb-6 shadow-md">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping"></span>
+                        <span>Admissions Open • CSC Computer Education, next to VS High School, opposite Arasadi Vinayakar Temple, Thirukazhukundram – 603109</span>
+                    </div>
+
+                    <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.15] tracking-tight text-slate-950 mb-4">
+                        BUILD YOUR FUTURE WITH <span class="text-[#2E3192] underline decoration-amber-500 decoration-4 underline-offset-8">COMPUTER EDUCATION!</span>
+                    </h1>
+
+                    <p class="font-heading font-extrabold text-xl sm:text-2xl text-amber-800 mb-4 tracking-wide">
+                        “Learn Today. Lead Tomorrow.”
+                    </p>
+
+                    <p class="text-slate-800 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8 font-medium">
+                        Join <strong class="text-[#2E3192]">CSC Computer Education Center</strong> and upgrade your skills with quality computer training at affordable prices! Practical, career-focused training designed for students, beginners, job seekers, and professionals.
+                    </p>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#courses" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#2E3192] hover:bg-indigo-900 text-[#FFF200] font-extrabold text-base px-8 py-4 rounded-xl shadow-xl shadow-amber-900/15 transition-all hover:-translate-y-0.5">
+                            <i data-lucide="book-open" class="w-5 h-5 text-[#FFF200]"></i>
+                            <span>Explore Courses</span>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-amber-50 text-[#2E3192] border-2 border-[#2E3192] font-extrabold text-base px-8 py-4 rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+                            <i data-lucide="phone-call" class="w-5 h-5 text-[#2E3192]"></i>
+                            <span>Contact Us</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics Strip -->
+                    <div class="mt-10 pt-8 border-t border-amber-400/60 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-3.5 border-2 border-amber-300 shadow-sm">
+                            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-[#2E3192]">12+</p>
+                            <p class="text-xs sm:text-sm font-semibold text-slate-700">Job-Ready Courses</p>
+                        </div>
+                        <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-3.5 border-2 border-amber-300 shadow-sm">
+                            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-amber-600">100%</p>
+                            <p class="text-xs sm:text-sm font-semibold text-slate-700">Practical Lab Training</p>
+                        </div>
+                        <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-3.5 border-2 border-amber-300 shadow-sm">
+                            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-[#2E3192]">Flexible</p>
+                            <p class="text-xs sm:text-sm font-semibold text-slate-700">Batch Timings</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Showcase Column -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
+                        <img 
+                            src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x600/FFF200/2E3192?text=CSC+Computer+Lab';"
+                            alt="Modern Computer Training Lab at CSC Computer Education Center" 
+                            class="w-full h-[340px] sm:h-[420px] object-cover object-center"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between bg-white/95 backdrop-blur-md border-2 border-[#FFF200] p-4 rounded-2xl shadow-lg">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-[#FFF200] border border-amber-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="award" class="w-6 h-6 text-[#2E3192]"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-extrabold text-[#2E3192]">ISO 9001:2015 Certified</p>
+                                    <p class="text-xs font-semibold text-slate-600">Near VS School, Thirukazhukundram</p>
+                                </div>
+                            </div>
+                            <a href="tel:+917448384096" class="px-3.5 py-2 bg-[#2E3192] hover:bg-indigo-900 text-[#FFF200] text-xs font-extrabold rounded-xl transition">
+                                Call Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            <!-- CSC PROMO VIDEO ON HOME PAGE -->
+            <div id="promo-video" class="mt-12 sm:mt-16 rounded-3xl bg-gradient-to-br from-indigo-950 via-[#2E3192] to-violet-900 text-white border-t-4 border-[#FFF200] p-4 sm:p-8 shadow-2xl">
+                <div class="text-center max-w-3xl mx-auto mb-6">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-[#FFF200] text-[#2E3192] font-extrabold text-xs uppercase tracking-wider mb-3">Discover CSC</span>
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-3xl mb-3">Watch Our CSC Computer Education Video</h2>
+                    <p class="text-indigo-100 text-sm sm:text-base">Build Your Skills. Shape Your Future.</p>
+                </div>
+                <div class="max-w-5xl mx-auto rounded-2xl overflow-hidden border-4 border-white/20 shadow-2xl bg-black">
+                    <video controls playsinline preload="metadata" class="block w-full max-h-[75vh]" style="width:100%;height:auto;object-fit:contain;background:#000" aria-label="CSC Computer Education promotional video">
+                        <source src="CSC_Computer_Education_Your_Skills_Your_Future.mp4" type="video/mp4">
+                        Your browser does not support HTML video. Please open this website in an updated Chrome, Edge, or Firefox browser and keep the MP4 file in the same folder as index.html.
+                    </video>
+                </div>
+            </div>
+
+    </section>
+
+    <!-- 2. ABOUT US SECTION -->
+    <section id="about" class="py-16 sm:py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-72 h-72 bg-amber-100/70 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Image Grid -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img 
+                            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x450/FFF200/2E3192?text=Students+Learning';"
+                            alt="Students collaborating on computers" 
+                            class="w-full h-52 sm:h-64 object-cover rounded-2xl shadow-lg ring-4 ring-amber-200"
+                        >
+                        <div class="bg-[#FFF200] text-[#2E3192] p-5 rounded-2xl shadow-lg border-2 border-amber-400">
+                            <p class="font-heading font-extrabold text-2xl">Beginner to Pro</p>
+                            <p class="text-sm font-semibold text-slate-800 mt-1">Step-by-step practical guidance tailored for every learner.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-6">
+                        <div class="bg-amber-50 text-slate-900 p-5 rounded-2xl shadow-lg border-2 border-amber-300">
+                            <div class="w-11 h-11 rounded-xl bg-[#FFF200] border border-amber-400 flex items-center justify-center mb-3">
+                                <i data-lucide="monitor" class="w-6 h-6 text-[#2E3192]"></i>
+                            </div>
+                            <p class="font-heading font-extrabold text-lg text-[#2E3192]">Hands-On Lab</p>
+                            <p class="text-xs font-medium text-slate-700 mt-1">Individual system practice for complete confidence.</p>
+                        </div>
+                        <img 
+                            src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x450/FEF9C3/2E3192?text=Practical+Training';"
+                            alt="Computer instructor guiding student" 
+                            class="w-full h-52 sm:h-64 object-cover rounded-2xl shadow-lg ring-4 ring-amber-100"
+                        >
+                    </div>
+                </div>
+
+                <!-- Right Content -->
+                <div class="lg:col-span-6">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-[#FFF200] border border-amber-400 text-[#2E3192] font-extrabold text-xs uppercase tracking-wider mb-3">
+                        About CSC Computer Education Center
+                    </span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-950 leading-tight mb-5">
+                        Empowering Learners in Thirukazhukundram With <span class="text-[#2E3192] bg-amber-100 px-2 rounded-lg">Essential Digital Skills</span>
+                    </h2>
+                    <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-5">
+                        Located conveniently near <strong class="text-slate-950">VS School in Thirukazhukundram</strong>, <strong class="text-[#2E3192]">CSC Computer Education Center</strong> is a trusted hub for practical computer training and career skill development.
+                    </p>
+                    <p class="text-slate-600 text-base leading-relaxed mb-6">
+                        Whether you are a <strong>school or college student</strong> building your foundation, a <strong>complete beginner</strong> taking your first step into technology, a <strong>job seeker</strong> preparing for office and accounting roles, or a <strong>working professional</strong> upgrading your technical productivity, our structured courses help you master real-world computer applications with confidence.
+                    </p>
+
+                    <!-- Audience Pills -->
+                    <div class="grid sm:grid-cols-2 gap-3.5 mb-8">
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-amber-50/90 border border-amber-300 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center shrink-0 shadow-sm">
+                                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                            </div>
+                            <span class="font-bold text-sm text-slate-900">School & College Students</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-white border-2 border-amber-200 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center shrink-0 shadow-sm">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <span class="font-bold text-sm text-slate-900">First-Time Beginners</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-white border-2 border-amber-200 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center shrink-0 shadow-sm">
+                                <i data-lucide="briefcase" class="w-5 h-5"></i>
+                            </div>
+                            <span class="font-bold text-sm text-slate-900">Aspiring Job Seekers</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-amber-50/90 border border-amber-300 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center shrink-0 shadow-sm">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </div>
+                            <span class="font-bold text-sm text-slate-900">Working Professionals</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="#courses" class="inline-flex items-center gap-2 bg-[#FFF200] hover:bg-amber-300 text-[#2E3192] border-2 border-amber-400 font-extrabold px-6 py-3.5 rounded-xl shadow-md transition">
+                            <span>View All Courses</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="tel:+917448384096" class="inline-flex items-center gap-2 bg-white text-[#2E3192] hover:bg-amber-50 border-2 border-[#2E3192] font-bold px-5 py-3.5 rounded-xl transition">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <span>Call: 7448384096 / 8056921439</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. OUR COURSES SECTION (Dynamic + Custom Course Logos) -->
+    <section id="courses" class="py-16 sm:py-24 bg-gradient-to-b from-amber-50/90 via-yellow-50/50 to-white border-y-2 border-amber-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-[#FFF200] border border-amber-400 text-[#2E3192] font-extrabold text-xs uppercase tracking-wider mb-3 shadow-sm">
+                    Career-Oriented Curriculum
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-950 mb-4">
+                    Our Computer Training Courses
+                </h2>
+                <p class="text-slate-700 text-base sm:text-lg">
+                    Explore our comprehensive range of practical computer courses with dedicated software training for office productivity, accounting, graphic design, and programming.
+                </p>
+            </div>
+
+            <!-- Category Filter & Admin Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <div id="category-filters" class="flex flex-wrap items-center gap-2">
+                    <button onclick="filterCourses('All')" class="filter-btn active px-4 py-2 rounded-xl text-sm font-extrabold bg-[#FFF200] text-[#2E3192] border-2 border-amber-400 shadow-sm transition">All Courses</button>
+                    <button onclick="filterCourses('Office & Basics')" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-800 hover:bg-amber-50 border border-amber-300 transition">Office & Basics</button>
+                    <button onclick="filterCourses('Accounting & Design')" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-800 hover:bg-amber-50 border border-amber-300 transition">Accounting & Design</button>
+                    <button onclick="filterCourses('Coding & Web')" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-800 hover:bg-amber-50 border border-amber-300 transition">Coding & Web</button>
+                </div>
+
+                <!-- Admin Add Course Button (Visible when Admin Mode is ON) -->
+                <div id="admin-course-toolbar" class="hidden flex items-center gap-2">
+                    <button onclick="openCourseEditor()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow transition">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>Add New Course</span>
+                    </button>
+                    <button onclick="resetCoursesToDefault()" class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-50 border border-amber-300 text-slate-800 text-xs font-semibold px-3 py-2.5 rounded-xl transition" title="Restore default course list">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Courses Grid -->
+            <div id="courses-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CSC BRANCH FINDER -->
+    <section id="branches" class="py-16 sm:py-20 bg-white border-y border-amber-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-9">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-[#2E3192] font-extrabold text-xs uppercase tracking-wider mb-3">Find CSC Near You</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-950 mb-3">Search CSC Branches</h2>
+                <p class="text-slate-600">Enter your area, town, district or PIN code to find nearby CSC Computer Education centres.</p>
+            </div>
+            <form onsubmit="searchCSCBranch(event)" class="max-w-3xl mx-auto bg-amber-50 border-2 border-amber-200 rounded-3xl p-4 sm:p-6 shadow-sm">
+                <label for="branch-search-input" class="block text-sm font-extrabold text-slate-800 mb-2">Your area or district</label>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input id="branch-search-input" type="search" required placeholder="e.g. Thirukazhukundram, Chengalpattu, Chennai" class="flex-1 min-w-0 px-4 py-3.5 rounded-xl bg-white border-2 border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 bg-[#2E3192] hover:bg-indigo-900 text-white font-extrabold px-6 py-3.5 rounded-xl transition"><i data-lucide="search" class="w-4 h-4"></i> Search Nearby</button>
+                </div>
+                <p class="text-xs text-slate-600 mt-3">Search opens nearby results in Google Maps. You can also browse the official CSC branch directory.</p>
+                <div class="flex flex-wrap justify-center gap-3 mt-4">
+                    <a href="https://csccomputereducation.in/branches/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white border border-amber-300 text-[#2E3192] font-bold px-5 py-3 rounded-xl hover:bg-amber-100"><i data-lucide="map-pin" class="w-4 h-4"></i> Official Branch Directory</a>
+                    <a href="https://wa.me/917448384096?text=Hello%20CSC%20Computer%20Education%20Center%2C%20please%20help%20me%20find%20my%20nearest%20branch." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-3 rounded-xl"><i data-lucide="message-circle" class="w-4 h-4"></i> Ask on WhatsApp</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- KIDS COURSES -->
+    <section id="kids-courses" class="py-16 sm:py-24 bg-gradient-to-b from-violet-50 via-white to-amber-50 border-b border-amber-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-10">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-violet-100 text-violet-800 font-extrabold text-xs uppercase tracking-wider mb-3">Young Digital Learners</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-950 mb-3">Kids Courses at CSC</h2>
+                <p class="text-slate-600">Help children build computer confidence through guided, practical learning. Ask your nearest centre about suitable age groups, batches and availability.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="bg-white rounded-3xl p-6 border border-violet-100 shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-violet-100 text-violet-800 flex items-center justify-center mb-4"><i data-lucide="monitor" class="w-7 h-7"></i></div>
+                    <h3 class="font-heading font-extrabold text-xl text-slate-950 mb-2">DMO for Kids</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">A child-friendly introduction to computer basics and MS Office, including typing, documents, spreadsheets and presentations.</p>
+                    <p class="text-sm font-bold text-[#2E3192] mb-4">Published duration: 2 months</p>
+                    <a href="https://csccomputereducation.in/courses/dmo-kids/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-[#2E3192] font-extrabold hover:underline">Official course details <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+                </article>
+                <article class="bg-white rounded-3xl p-6 border border-violet-100 shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center mb-4"><i data-lucide="keyboard" class="w-7 h-7"></i></div>
+                    <h3 class="font-heading font-extrabold text-xl text-slate-950 mb-2">Typing & Digital Basics</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">A suggested learning path for keyboard practice, safe internet habits, file management and everyday computer skills.</p>
+                    <p class="text-xs text-slate-500 mb-4">Ask the centre to confirm course availability and age suitability.</p>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-[#2E3192] font-extrabold hover:underline">Ask about this option <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </article>
+                <article class="bg-white rounded-3xl p-6 border border-violet-100 shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-4"><i data-lucide="code-2" class="w-7 h-7"></i></div>
+                    <h3 class="font-heading font-extrabold text-xl text-slate-950 mb-2">Kids Coding Zone</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">A beginner-friendly coding pathway using logic puzzles, block-based coding concepts and simple creative projects.</p>
+                    <p class="text-xs text-slate-500 mb-4">Coding-zone activities are a website learning feature; confirm classroom course availability with your branch.</p>
+                    <a href="https://csccomputereducation.in/courses/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-[#2E3192] font-extrabold hover:underline">Browse CSC courses <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+                </article>
+            </div>
+            <div class="text-center mt-8"><a href="https://wa.me/917448384096?text=Hello%20CSC%2C%20I%20would%20like%20to%20know%20about%20computer%20courses%20for%20children." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#2E3192] hover:bg-indigo-900 text-white font-extrabold px-7 py-3.5 rounded-xl shadow-md"><i data-lucide="message-circle" class="w-5 h-5"></i> Enquire About Kids Courses</a></div>
+        </div>
+    </section>
+
+    <!-- REVIEWS: link visitors to real review platforms; no invented testimonials -->
+    <section id="reviews" class="py-16 sm:py-20 bg-white border-b border-amber-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-9">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-[#2E3192] font-extrabold text-xs uppercase tracking-wider mb-3">Student Feedback</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-950 mb-3">Reviews About CSC</h2>
+                <p class="text-slate-600">Read current public feedback before choosing a course. Reviews can vary by CSC branch, so check the centre you plan to visit.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <div class="rounded-3xl border border-amber-200 bg-amber-50 p-7">
+                    <div class="flex items-center gap-3 mb-3"><div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-[#2E3192]"><i data-lucide="map-pinned" class="w-6 h-6"></i></div><div><h3 class="font-heading font-extrabold text-lg text-slate-950">Google Maps Reviews</h3><p class="text-xs text-slate-600">Find reviews for the relevant branch</p></div></div>
+                    <p class="text-sm text-slate-700 mb-5">Search for CSC Computer Education in your area and check the latest ratings and written feedback.</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=CSC+Computer+Education+Thirukazhukundram" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#2E3192] text-white font-extrabold px-5 py-3 rounded-xl hover:bg-indigo-900">Read Google reviews <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+                </div>
+                <div class="rounded-3xl border border-slate-200 bg-slate-50 p-7">
+                    <div class="flex items-center gap-3 mb-3"><div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-[#2E3192]"><i data-lucide="message-square" class="w-6 h-6"></i></div><div><h3 class="font-heading font-extrabold text-lg text-slate-950">More Public Feedback</h3><p class="text-xs text-slate-600">Compare experiences before enrolling</p></div></div>
+                    <p class="text-sm text-slate-700 mb-5">Look for recent comments about teaching, practical sessions, course content and support at your chosen branch.</p>
+                    <a href="https://www.google.com/search?q=CSC+Computer+Education+Thirukazhukundram+reviews" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white border border-slate-300 text-[#2E3192] font-extrabold px-5 py-3 rounded-xl hover:bg-amber-50">Search reviews <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+            <p class="text-center text-xs text-slate-500 mt-5">External review pages are not controlled by this website. No sample or unverified testimonials are presented as real reviews.</p>
+        </div>
+    </section>
+
+    <!-- OFFICIAL CSC PROSPECTUS PDF -->
+    <section id="prospectus" class="py-16 sm:py-24 bg-gradient-to-b from-amber-50 to-white border-y-2 border-amber-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-8">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-[#FFF200] text-[#2E3192] font-extrabold text-xs uppercase tracking-wider mb-3">Course Guide</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-950 mb-3">CSC Computer Education Prospectus</h2>
+                <p class="text-slate-600">View the official CSC 2025 prospectus, including course outlines and programme information. The PDF is hosted on the official CSC website.</p>
+                <div class="flex flex-wrap justify-center gap-3 mt-5">
+                    <a href="https://csccomputereducation.in/downloads/csc-prospectus-2025.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#2E3192] hover:bg-indigo-900 text-white font-extrabold px-6 py-3 rounded-xl shadow-lg"><i data-lucide="book-open" class="w-5 h-5"></i> View Full Prospectus</a>
+                    <a href="https://csccomputereducation.in/downloads/csc-prospectus-2025.pdf" download="CSC-Prospectus-2025.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#FFF200] hover:bg-amber-300 text-[#2E3192] border-2 border-amber-400 font-extrabold px-6 py-3 rounded-xl shadow"><i data-lucide="download" class="w-5 h-5"></i> Download PDF</a>
+                </div>
+            </div>
+            <div class="max-w-5xl mx-auto rounded-2xl overflow-hidden border-2 border-amber-200 bg-white shadow-lg">
+                <iframe src="https://csccomputereducation.in/downloads/csc-prospectus-2025.pdf#view=FitH" title="Official CSC Computer Education 2025 prospectus PDF" class="w-full bg-slate-100" style="height:min(85vh,1000px);min-height:600px" loading="lazy">Your browser cannot display the PDF inline. <a href="https://csccomputereducation.in/downloads/csc-prospectus-2025.pdf">Open the official CSC prospectus PDF</a>.</iframe>
+            </div>
+            <p class="text-center text-xs text-slate-500 mt-4">Internet access is required to view the embedded PDF. If the preview is unavailable, use the View or Download buttons.</p>
+        </div>
+    </section>
+
+
+
+    <!-- CSC SAT SCHOLARSHIP: ADDITIONAL SECTION -->
+    <section id="sat-scholarship" class="py-16 sm:py-24 bg-gradient-to-br from-[#2E3192] via-indigo-900 to-slate-950 text-white relative overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-72 h-72 bg-amber-300/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-16 -bottom-16 w-72 h-72 bg-violet-400/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-10 items-center">
+                <div>
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF200] text-[#2E3192] font-extrabold text-xs uppercase tracking-wider mb-4"><i data-lucide="graduation-cap" class="w-4 h-4"></i> Scholarship Opportunity</span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-5xl tracking-tight mb-4">CSC Scholarship Aptitude Test (SAT)</h2>
+                    <p class="text-indigo-100 text-lg leading-relaxed mb-6">Take the CSC Scholarship Aptitude Test for a chance to receive <strong class="text-[#FFF200]">up to 75% scholarship on course fees</strong>. The scholarship amount and course fees depend on the selected course and branch; contact your nearest CSC centre to confirm current details.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://csccomputereducation.in/scholarship/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#FFF200] hover:bg-amber-300 text-[#2E3192] font-extrabold px-6 py-3 rounded-xl shadow-lg"><i data-lucide="clipboard-check" class="w-5 h-5"></i> Official SAT Details</a>
+                        <a href="https://csccomputereducation.in/branches/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-6 py-3 rounded-xl"><i data-lucide="map-pin" class="w-5 h-5"></i> Find a CSC Branch</a>
+                    </div>
+                </div>
+                <div class="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-amber-300">
+                    <h3 class="font-heading font-extrabold text-2xl text-[#2E3192] mb-5">SAT at a glance</h3>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="rounded-2xl bg-amber-50 p-4"><p class="text-sm text-slate-500 mb-1">Scholarship</p><p class="text-xl font-extrabold text-[#2E3192]">Up to 75%</p><p class="text-sm text-slate-600">On eligible course fees</p></div>
+                        <div class="rounded-2xl bg-indigo-50 p-4"><p class="text-sm text-slate-500 mb-1">Test duration</p><p class="text-xl font-extrabold text-[#2E3192]">15 minutes</p><p class="text-sm text-slate-600">Short objective test</p></div>
+                        <div class="rounded-2xl bg-indigo-50 p-4"><p class="text-sm text-slate-500 mb-1">Question pattern</p><p class="text-xl font-extrabold text-[#2E3192]">25 questions</p><p class="text-sm text-slate-600">General knowledge</p></div>
+                        <div class="rounded-2xl bg-amber-50 p-4"><p class="text-sm text-slate-500 mb-1">Eligibility</p><p class="text-xl font-extrabold text-[#2E3192]">From 9th standard</p><p class="text-sm text-slate-600">No age limit stated by CSC</p></div>
+                    </div>
+                    <ul class="mt-5 space-y-3 text-sm text-slate-700">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i><span>No exam fee is charged for the SAT.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i><span>A free admit card is available at a CSC branch.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="calendar-days" class="w-5 h-5 text-amber-600 shrink-0"></i><span>The test is held annually; ask your branch for the next date and registration details.</span></li>
+                    </ul>
+                    <p class="text-xs text-slate-500 mt-5">Information based on CSC's official SAT page. Scholarship eligibility and award are subject to CSC's current terms and branch confirmation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SPECIAL OFFERS PROMOTIONAL SECTION (YELLOW & WHITE) -->
+    <section id="offers" class="py-16 sm:py-20 bg-gradient-to-br from-[#FFF200] via-amber-300 to-yellow-200 text-slate-950 relative overflow-hidden border-b-2 border-amber-400">
+        <div class="absolute right-0 top-0 w-96 h-96 bg-white/50 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute left-0 bottom-0 w-80 h-80 bg-white/60 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-white/95 backdrop-blur-md border-4 border-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8">
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FFF200] border border-amber-400 text-[#2E3192] font-extrabold text-xs uppercase tracking-wider shadow-sm">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                Special Admission Promotion
+                            </span>
+                            <!-- Editable Offer Highlight Tag -->
+                            <span id="offer-banner-tag" class="text-amber-700 text-sm font-extrabold">
+                                Limited-Period Enrollment Benefits Available!
+                            </span>
+                            <button id="admin-edit-offer-btn" onclick="openOfferEditor()" class="hidden inline-flex items-center gap-1 text-xs bg-amber-100 hover:bg-amber-200 px-2.5 py-1 rounded-lg text-[#2E3192] font-bold">
+                                <i data-lucide="edit-3" class="w-3 h-3"></i> Edit Offer Text
+                            </button>
+                        </div>
+
+                        <h2 id="offer-main-heading" class="font-heading font-extrabold text-3xl sm:text-5xl text-[#2E3192] tracking-tight mb-4">
+                            LEARN MORE. PAY LESS!
+                        </h2>
+                        <p id="offer-subtext" class="text-slate-700 text-base sm:text-lg mb-6 max-w-2xl font-medium">
+                            Upgrade your career without worrying about heavy tuition costs. Contact CSC Computer Education Center today to unlock our latest seasonal fee concessions and combo course benefits.
+                        </p>
+
+                        <!-- 4 Offer Highlights (No invented prices or percentages) -->
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="flex items-start gap-3 bg-amber-50/90 border-2 border-amber-300 p-4 rounded-2xl">
+                                <div class="w-10 h-10 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                                    <i data-lucide="badge-check" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-extrabold text-slate-950 text-base">Best Course Fee Offers</h3>
+                                    <p class="text-xs text-slate-700 mt-0.5">Student-friendly fee structures across all foundation and advanced programs.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3 bg-amber-50/90 border-2 border-amber-300 p-4 rounded-2xl">
+                                <div class="w-10 h-10 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                                    <i data-lucide="layers" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-extrabold text-slate-950 text-base">Affordable Training Packages</h3>
+                                    <p class="text-xs text-slate-700 mt-0.5">Value-packed multi-skill bundles combining Office, Tally, and Design courses.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3 bg-amber-50/90 border-2 border-amber-300 p-4 rounded-2xl">
+                                <div class="w-10 h-10 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                                    <i data-lucide="gift" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-extrabold text-slate-950 text-base">Special Admission Offers</h3>
+                                    <p class="text-xs text-slate-700 mt-0.5">Exclusive fee benefits for school/college students and early batch admissions.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3 bg-amber-50/90 border-2 border-amber-300 p-4 rounded-2xl">
+                                <div class="w-10 h-10 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                                    <i data-lucide="clock" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-extrabold text-slate-950 text-base">Limited-Period Promotional Offers</h3>
+                                    <p class="text-xs text-slate-700 mt-0.5">Enroll during our ongoing admission drive to claim special seasonal concessions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Box -->
+                    <div class="lg:col-span-4 bg-gradient-to-b from-amber-50 to-white text-slate-900 rounded-2xl p-6 sm:p-8 text-center shadow-xl border-2 border-amber-400">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-[#FFF200] border-2 border-amber-400 text-[#2E3192] flex items-center justify-center mb-4 shadow-md">
+                            <i data-lucide="phone-call" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-[#2E3192] mb-2">
+                            Claim Your Offer Today
+                        </h3>
+                        <p class="text-sm text-slate-700 mb-6">
+                            Speak directly with our admission counselor to know current batch fee offers and course packages.
+                        </p>
+                        <a href="tel:+917448384096" class="w-full inline-flex items-center justify-center gap-2 bg-[#FFF200] hover:bg-amber-300 text-[#2E3192] border-2 border-amber-400 font-extrabold text-base py-4 px-6 rounded-xl shadow-lg transition-all hover:-translate-y-0.5 mb-3">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                            <span>Call Now for Offers</span>
+                        </a>
+                        <a href="https://wa.me/917448384096?text=Hello%20CSC%20Computer%20Education%20Center,%20please%20share%20details%20about%20your%20special%20admission%20offers%20and%20course%20fees." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3.5 px-6 rounded-xl shadow transition">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Ask Offers on WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. WHY CHOOSE CSC SECTION -->
+    <section id="why-csc" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-[#FFF200] border border-amber-400 text-[#2E3192] font-extrabold text-xs uppercase tracking-wider mb-3">
+                    Our Key Strengths
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-950 mb-4">
+                    Why Choose CSC Computer Education Center?
+                </h2>
+                <p class="text-slate-700 text-base sm:text-lg">
+                    We focus on clarity, hands-on practice, and supportive mentoring so every student leaves with job-ready computer confidence.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Feature 1 -->
+                <div class="p-7 rounded-2xl bg-gradient-to-br from-amber-50/90 to-white border-2 border-amber-200 hover:border-amber-400 hover:shadow-xl transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center mb-5 shadow-md group-hover:scale-105 transition">
+                        <i data-lucide="user-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-slate-950 mb-2.5">Experienced Teaching Approach</h3>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                        Dedicated instructors who explain concepts clearly in simple terms, ensuring every student grasps both fundamentals and advanced tools.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="p-7 rounded-2xl bg-white border-2 border-amber-200 hover:border-amber-400 hover:shadow-xl transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center mb-5 shadow-md group-hover:scale-105 transition">
+                        <i data-lucide="laptop" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-slate-950 mb-2.5">Practical Computer Training</h3>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                        Learn by doing with daily hands-on lab sessions, real-world assignments, document formatting, spreadsheets, and live coding exercises.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="p-7 rounded-2xl bg-gradient-to-br from-amber-50/90 to-white border-2 border-amber-200 hover:border-amber-400 hover:shadow-xl transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center mb-5 shadow-md group-hover:scale-105 transition">
+                        <i data-lucide="smile" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-slate-950 mb-2.5">Beginner-Friendly Learning</h3>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                        No prior computer experience needed! We start from the very basics—typing, operating systems, and file management—at a comfortable pace.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="p-7 rounded-2xl bg-white border-2 border-amber-200 hover:border-amber-400 hover:shadow-xl transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center mb-5 shadow-md group-hover:scale-105 transition">
+                        <i data-lucide="wallet" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-slate-950 mb-2.5">Affordable Course Fees</h3>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                        High-quality computer education made accessible to all families in Thirukazhukundram with budget-friendly fees and special offers.
+                    </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="p-7 rounded-2xl bg-gradient-to-br from-amber-50/90 to-white border-2 border-amber-200 hover:border-amber-400 hover:shadow-xl transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center mb-5 shadow-md group-hover:scale-105 transition">
+                        <i data-lucide="grid" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-slate-950 mb-2.5">Multiple Computer Courses</h3>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                        From MS Office, Tally, and DTP to Graphic Designing, Web Designing, and Programming—all essential courses under one roof.
+                    </p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="p-7 rounded-2xl bg-white border-2 border-amber-200 hover:border-amber-400 hover:shadow-xl transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center mb-5 shadow-md group-hover:scale-105 transition">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-slate-950 mb-2.5">Student-Friendly Environment</h3>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                        Safe, encouraging, and disciplined classroom atmosphere located conveniently near VS School with personal doubt-clearing support.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CSC PROMOTIONAL VIDEO -->
+    <!-- 6. GALLERY SECTION -->
+    <section id="gallery" class="py-16 sm:py-24 bg-amber-50/60 border-t-2 border-amber-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-[#FFF200] border border-amber-400 text-[#2E3192] font-extrabold text-xs uppercase tracking-wider mb-3">
+                    Campus & Lab Glimpses
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-950 mb-4">
+                    Our Training Environment & Gallery
+                </h2>
+                <p class="text-slate-700 text-base sm:text-lg">
+                    Take a look at our modern computer workstations, interactive classroom sessions, and practical student training activities.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div onclick="openLightbox('gallery_photos/1000104700.jpg', 'Gandhi Portrait Presentation')" class="group relative rounded-2xl overflow-hidden shadow-md border-2 border-white cursor-pointer bg-slate-900 aspect-[4/3]">
+                    <img src="gallery_photos/1000104700.jpg" alt="Gandhi Portrait Presentation" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/10 to-transparent opacity-80 group-hover:opacity-100 transition"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-xs font-extrabold text-[#FFF200] uppercase tracking-wider">Community & Educational Activities</span>
+                        <h3 class="font-heading font-bold text-lg">Gandhi Portrait Presentation</h3>
+                    </div>
+                </div>
+                <div onclick="openLightbox('gallery_photos/1000104699.jpg', 'Educational Support & Student Recognition')" class="group relative rounded-2xl overflow-hidden shadow-md border-2 border-white cursor-pointer bg-slate-900 aspect-[4/3]">
+                    <img src="gallery_photos/1000104699.jpg" alt="Educational Support & Student Recognition" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/10 to-transparent opacity-80 group-hover:opacity-100 transition"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-xs font-extrabold text-[#FFF200] uppercase tracking-wider">Community Outreach</span>
+                        <h3 class="font-heading font-bold text-lg">Educational Support & Student Recognition</h3>
+                    </div>
+                </div>
+                <div onclick="openLightbox('gallery_photos/1000104698.jpg', 'CSC Q&A Study Material')" class="group relative rounded-2xl overflow-hidden shadow-md border-2 border-white cursor-pointer bg-slate-900 aspect-[4/3]">
+                    <img src="gallery_photos/1000104698.jpg" alt="CSC Q&A Study Material" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/10 to-transparent opacity-80 group-hover:opacity-100 transition"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-xs font-extrabold text-[#FFF200] uppercase tracking-wider">Student Resources</span>
+                        <h3 class="font-heading font-bold text-lg">CSC Q&A Study Material</h3>
+                    </div>
+                </div>
+                <div onclick="openLightbox('gallery_photos/1000104697.jpg', 'Student Achievement & Rewards')" class="group relative rounded-2xl overflow-hidden shadow-md border-2 border-white cursor-pointer bg-slate-900 aspect-[4/3]">
+                    <img src="gallery_photos/1000104697.jpg" alt="Student Achievement & Rewards" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/10 to-transparent opacity-80 group-hover:opacity-100 transition"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-xs font-extrabold text-[#FFF200] uppercase tracking-wider">Student Recognition</span>
+                        <h3 class="font-heading font-bold text-lg">Student Achievement & Rewards</h3>
+                    </div>
+                </div>
+                <div onclick="openLightbox('gallery_photos/1000104704.jpg', 'Classroom Learning Session')" class="group relative rounded-2xl overflow-hidden shadow-md border-2 border-white cursor-pointer bg-slate-900 aspect-[4/3]">
+                    <img src="gallery_photos/1000104704.jpg" alt="Classroom Learning Session" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/10 to-transparent opacity-80 group-hover:opacity-100 transition"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-xs font-extrabold text-[#FFF200] uppercase tracking-wider">Classroom Activities</span>
+                        <h3 class="font-heading font-bold text-lg">Classroom Learning Session</h3>
+                    </div>
+                </div>
+                <div onclick="openLightbox('gallery_photos/1000104703.jpg', 'Student Orientation & Guest Session')" class="group relative rounded-2xl overflow-hidden shadow-md border-2 border-white cursor-pointer bg-slate-900 aspect-[4/3]">
+                    <img src="gallery_photos/1000104703.jpg" alt="Student Orientation & Guest Session" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/10 to-transparent opacity-80 group-hover:opacity-100 transition"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-xs font-extrabold text-[#FFF200] uppercase tracking-wider">Training Sessions</span>
+                        <h3 class="font-heading font-bold text-lg">Student Orientation & Guest Session</h3>
+                    </div>
+                </div>
+                <div onclick="openLightbox('gallery_photos/1000104702.jpg', 'Certificate Presentation')" class="group relative rounded-2xl overflow-hidden shadow-md border-2 border-white cursor-pointer bg-slate-900 aspect-[4/3]">
+                    <img src="gallery_photos/1000104702.jpg" alt="Certificate Presentation" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/10 to-transparent opacity-80 group-hover:opacity-100 transition"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-xs font-extrabold text-[#FFF200] uppercase tracking-wider">Achievements & Events</span>
+                        <h3 class="font-heading font-bold text-lg">Certificate Presentation</h3>
+                    </div>
+                </div>
+                <div onclick="openLightbox('gallery_photos/1000104701.jpg', 'Certificate Presentation Event')" class="group relative rounded-2xl overflow-hidden shadow-md border-2 border-white cursor-pointer bg-slate-900 aspect-[4/3]">
+                    <img src="gallery_photos/1000104701.jpg" alt="Certificate Presentation Event" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/10 to-transparent opacity-80 group-hover:opacity-100 transition"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-xs font-extrabold text-[#FFF200] uppercase tracking-wider">Achievements & Events</span>
+                        <h3 class="font-heading font-bold text-lg">Certificate Presentation Event</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CONTACT US, ENQUIRY FORM & GOOGLE MAPS SECTION -->
+    <section id="contact" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-[#FFF200] border border-amber-400 text-[#2E3192] font-extrabold text-xs uppercase tracking-wider mb-3">
+                    Get In Touch
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-950 mb-4">
+                    Admissions & Course Enquiries
+                </h2>
+                <p class="text-slate-700 text-base sm:text-lg">
+                    Have questions about courses, batch timings, or fee offers? Call us directly, message on WhatsApp, or fill out the enquiry form below.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <!-- Left Column: Direct Contact Details & Map -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-gradient-to-br from-[#FFF200] via-amber-200 to-yellow-100 text-slate-950 rounded-3xl p-7 sm:p-8 shadow-xl border-2 border-amber-400">
+                        <h3 class="font-heading font-extrabold text-2xl text-[#2E3192] mb-1">CSC Computer Education Center</h3>
+                        <p class="text-amber-900 text-sm font-bold mb-6">Your Trusted Computer Training Institute</p>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4 bg-white/85 p-3.5 rounded-2xl border border-amber-300">
+                                <div class="w-11 h-11 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs uppercase tracking-wider text-amber-800 font-bold">Institute Location</p>
+                                    <p class="text-base font-bold text-slate-950 mt-0.5">CSC Computer Education, next to VS High School, opposite Arasadi Vinayakar Temple, Thirukazhukundram – 603109.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 bg-white/85 p-3.5 rounded-2xl border border-amber-300">
+                                <div class="w-11 h-11 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone-call" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs uppercase tracking-wider text-amber-800 font-bold">Phone / Admission Helpline</p>
+                                    <a href="tel:+917448384096" class="text-lg font-extrabold text-[#2E3192] hover:underline transition mt-0.5 block">
+                                        +91 74483 84096
+                                    </a>
+                                    <a href="tel:+918056921439" class="text-lg font-extrabold text-[#2E3192] hover:underline transition mt-0.5 block">
+                                        +91 80569 21439
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 bg-white/85 p-3.5 rounded-2xl border border-amber-300">
+                                <div class="w-11 h-11 rounded-xl bg-[#FFF200] border border-amber-400 text-[#2E3192] flex items-center justify-center shrink-0">
+                                    <i data-lucide="clock" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs uppercase tracking-wider text-amber-800 font-bold">Training Hours</p>
+                                    <p class="text-sm font-semibold text-slate-900 mt-0.5">Monday – Saturday: Morning & Evening Batches</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Direct Action Buttons -->
+                        <div class="mt-7 pt-6 border-t border-amber-400/70 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <a href="tel:+917448384096" class="flex items-center justify-center gap-2 bg-[#2E3192] hover:bg-indigo-900 text-[#FFF200] font-extrabold py-3.5 px-4 rounded-xl shadow transition">
+                                <i data-lucide="phone" class="w-4 h-4"></i>
+                                <span>Click to Call</span>
+                            </a>
+                            <a href="https://wa.me/917448384096?text=Hello%20CSC%20Computer%20Education%20Center,%20I%20would%20like%20to%20enquire%20about%20admission." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl shadow transition">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>WhatsApp Enquiry</span>
+                            </a>
+                        </div>
+
+                        <!-- Social Media Links -->
+                        <div class="mt-6 pt-5 border-t border-amber-400/70 flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-[#2E3192]">Connect With Us</span>
+                            <div class="flex items-center gap-2.5">
+                                <a href="https://wa.me/917448384096" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-lg bg-white border border-amber-400 hover:bg-emerald-600 hover:text-white text-[#2E3192] flex items-center justify-center transition">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                </a>
+                                <a href="#contact" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-white border border-amber-400 hover:bg-[#2E3192] hover:text-[#FFF200] text-[#2E3192] flex items-center justify-center transition">
+                                    <i data-lucide="facebook" class="w-4 h-4"></i>
+                                </a>
+                                <a href="#contact" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-white border border-amber-400 hover:bg-pink-600 hover:text-white text-[#2E3192] flex items-center justify-center transition">
+                                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                                </a>
+                                <a href="#contact" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-white border border-amber-400 hover:bg-red-600 hover:text-white text-[#2E3192] flex items-center justify-center transition">
+                                    <i data-lucide="youtube" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Embedded Google Maps Location -->
+                    <div class="rounded-3xl overflow-hidden shadow-md border-2 border-amber-300 bg-white">
+                        <div class="px-5 py-3 bg-amber-50 border-b border-amber-200 flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-[#2E3192] flex items-center gap-1.5">
+                                <i data-lucide="navigation" class="w-3.5 h-3.5 text-amber-600"></i>
+                                CSC Computer Education, next to VS High School, opposite Arasadi Vinayakar Temple, Thirukazhukundram – 603109
+                            </span>
+                            <a href="https://maps.google.com/?q=CSC+Computer+Education+next+to+VS+High+School+opposite+Arasadi+Vinayakar+Temple+Thirukazhukundram+603109" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-[#2E3192] hover:underline">
+                                Open in Maps ↗
+                            </a>
+                        </div>
+                        <iframe 
+                            title="CSC Computer Education Center Location Map - Thirukazhukundram Near VS School"
+                            src="https://maps.google.com/maps?q=Thirukazhukundram%20VS%20School%20Tamil%20Nadu&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                            class="w-full h-56 border-0" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Right Column: Course Admission Enquiry Form -->
+                <div class="lg:col-span-7">
+                    <div class="gradient-border-top bg-gradient-to-b from-white to-amber-50/50 border-2 border-amber-200 rounded-3xl p-7 sm:p-10 shadow-xl">
+                        <h3 class="font-heading font-extrabold text-2xl text-[#2E3192] mb-2">
+                            Send Us an Admission Enquiry
+                        </h3>
+                        <p class="text-sm text-slate-700 mb-7">
+                            Fill in your details below and select your preferred course. You can submit directly or send your enquiry straight to our WhatsApp!
+                        </p>
+
+                        <form id="enquiry-form" onsubmit="handleEnquirySubmit(event)" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="student-name" class="block text-sm font-extrabold text-slate-900 mb-1.5">Full Name <span class="text-rose-600">*</span></label>
+                                    <input type="text" id="student-name" required placeholder="Enter your full name" class="w-full px-4 py-3.5 rounded-xl bg-white border-2 border-amber-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition">
+                                </div>
+                                <div>
+                                    <label for="student-phone" class="block text-sm font-extrabold text-slate-900 mb-1.5">Phone / WhatsApp Number <span class="text-rose-600">*</span></label>
+                                    <input type="tel" id="student-phone" required placeholder="e.g., 9876543210" class="w-full px-4 py-3.5 rounded-xl bg-white border-2 border-amber-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="course-select" class="block text-sm font-extrabold text-slate-900 mb-1.5">Course Interested In <span class="text-rose-600">*</span></label>
+                                <select id="course-select" required class="w-full px-4 py-3.5 rounded-xl bg-white border-2 border-amber-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition">
+                                    <!-- Dynamically populated with all active courses -->
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="student-message" class="block text-sm font-extrabold text-slate-900 mb-1.5">Message / Preferred Timing</label>
+                                <textarea id="student-message" rows="4" placeholder="Tell us about your learning goals, preferred batch timing (Morning/Evening), or ask about fee offers..." class="w-full px-4 py-3.5 rounded-xl bg-white border-2 border-amber-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition"></textarea>
+                            </div>
+
+                            <div class="pt-2 flex flex-col sm:flex-row gap-3.5">
+                                <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#FFF200] hover:bg-amber-300 text-[#2E3192] border-2 border-amber-400 font-extrabold text-base py-4 px-6 rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+                                    <i data-lucide="send" class="w-5 h-5"></i>
+                                    <span>Submit Course Enquiry</span>
+                                </button>
+                                <button type="button" onclick="sendEnquiryViaWhatsApp()" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base py-4 px-6 rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                    <span>Send via WhatsApp</span>
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Confirmation Message Box (Replaces alert()) -->
+                        <div id="form-feedback" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <h4 class="font-bold text-base">Thank you! Your enquiry has been recorded.</h4>
+                                    <p id="form-feedback-text" class="text-sm text-emerald-800 mt-1"></p>
+                                    <a id="direct-wa-confirm-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-3 text-xs font-bold bg-emerald-600 text-white px-3.5 py-2 rounded-lg hover:bg-emerald-700 transition">
+                                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                        <span>Also Chat on WhatsApp Now</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WEBSITE FOOTER (YELLOW & WHITE THEME) -->
+    <footer class="bg-gradient-to-b from-amber-50 to-[#FFF200]/60 text-slate-800 pt-16 pb-10 border-t-4 border-[#FFF200]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-amber-300">
+                <!-- Brand & Slogan -->
+                <div class="lg:col-span-2">
+                    <div class="flex flex-wrap items-center gap-4 mb-4">
+                        <div class="h-16 rounded-xl overflow-hidden shadow-lg border-2 border-amber-400 shrink-0 bg-[#FFF200]">
+                            <svg class="h-16 w-auto" viewBox="0 0 340 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CSC Computer Software College Thirukazhukundram Logo">
+                                <rect width="340" height="220" fill="#FFF200"/>
+                                <polygon points="0,35 280,220 0,220" fill="#FFFDF0"/>
+                                <polygon points="0,35 340,185 340,220 280,220" fill="#FFF9B8"/>
+                                <circle cx="96" cy="84" r="52" fill="#2E3192"/>
+                                <circle cx="170" cy="78" r="52" fill="#2E3192"/>
+                                <circle cx="244" cy="84" r="52" fill="#2E3192"/>
+                                <text x="170" y="106" text-anchor="middle" font-family="Arial Black, Plus Jakarta Sans, sans-serif" font-weight="900" font-size="94" letter-spacing="-4" fill="#FFF200" stroke="#2E3192" stroke-width="5" paint-order="stroke">CSC</text>
+                                <text x="170" y="152" text-anchor="middle" font-family="Arial, Inter, sans-serif" font-weight="900" font-size="16.5" letter-spacing="0.4" fill="#2E3192">COMPUTER SOFTWARE COLLEGE</text>
+                                <text x="170" y="172" text-anchor="middle" font-family="Arial, Inter, sans-serif" font-weight="700" font-size="14" fill="#231F20">An ISO 9001 : 2015 Certified Institution</text>
+                                <text x="170" y="203" text-anchor="middle" font-family="Arial Black, Plus Jakarta Sans, sans-serif" font-weight="900" font-size="22" letter-spacing="0.8" fill="#2E3192">THIRUKAZHUKUNDRAM</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-extrabold text-xl text-[#2E3192] tracking-tight">CSC COMPUTER EDUCATION CENTER</h3>
+                            <p class="text-xs text-amber-800 font-extrabold">“Your Success Begins With Computer Education.”</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed max-w-md mb-5">
+                        Providing practical, affordable, and career-oriented computer training in Thirukazhukundram. Empowering students, beginners, and professionals to build a confident digital future.
+                    </p>
+                    <div class="space-y-2 text-sm">
+                        <p class="flex items-center gap-2 text-slate-900 font-semibold">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-[#2E3192] shrink-0"></i>
+                            <span>Location: CSC Computer Education, next to VS High School, opposite Arasadi Vinayakar Temple, Thirukazhukundram – 603109.</span>
+                        </p>
+                        <p class="flex items-center gap-2 text-slate-900 font-semibold">
+                            <i data-lucide="phone" class="w-4 h-4 text-[#2E3192] shrink-0"></i>
+                            <span>Contact: <a href="tel:+917448384096" class="font-extrabold text-[#2E3192] hover:underline">7448384096</a> / <a href="tel:+918056921439" class="font-extrabold text-[#2E3192] hover:underline">8056921439</a></span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Quick Navigation -->
+                <div>
+                    <h4 class="font-heading font-extrabold text-[#2E3192] text-base mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm font-semibold">
+                        <li><a href="#home" class="hover:text-[#2E3192] transition">Home</a></li>
+                        <li><a href="#about" class="hover:text-[#2E3192] transition">About Us</a></li>
+                        <li><a href="#courses" class="hover:text-[#2E3192] transition">Our Courses</a></li>
+                        <li><a href="#branches" class="hover:text-[#2E3192] transition">Find a Branch</a></li>
+                        <li><a href="#kids-courses" class="hover:text-[#2E3192] transition">Kids Courses</a></li>
+                        <li><a href="#reviews" class="hover:text-[#2E3192] transition">Reviews</a></li>
+                        <li><a href="#prospectus" class="hover:text-[#2E3192] transition">Prospectus PDF</a></li>
+                        <li><a href="#offers" class="hover:text-[#2E3192] transition">Special Offers</a></li>
+                        <li><a href="#why-csc" class="hover:text-[#2E3192] transition">Why Choose CSC?</a></li>
+                        <li><a href="#gallery" class="hover:text-[#2E3192] transition">Gallery</a></li>
+                        <li><a href="#contact" class="hover:text-[#2E3192] transition">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Popular Courses -->
+                <div>
+                    <h4 class="font-heading font-extrabold text-[#2E3192] text-base mb-4">Popular Courses</h4>
+                    <ul class="space-y-2.5 text-sm font-semibold">
+                        <li><a href="#courses" class="hover:text-[#2E3192] transition">Basic Computer & MS Office</a></li>
+                        <li><a href="#courses" class="hover:text-[#2E3192] transition">Tally Accounting</a></li>
+                        <li><a href="#courses" class="hover:text-[#2E3192] transition">DTP & Graphic Designing</a></li>
+                        <li><a href="#courses" class="hover:text-[#2E3192] transition">Programming Languages</a></li>
+                        <li><a href="#courses" class="hover:text-[#2E3192] transition">Web Designing</a></li>
+                        <li><a href="#courses" class="hover:text-[#2E3192] transition">Advanced Computer Courses</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-700 font-semibold">
+                <p>© <span id="current-year"></span> CSC Computer Education Center, Thirukazhukundram. All Rights Reserved.</p>
+                <div class="flex items-center gap-4">
+                    <a href="tel:+917448384096" class="text-[#2E3192] font-bold hover:underline">Call: 7448384096 / 8056921439</a>
+                    <span>•</span>
+                    <button onclick="toggleAdminModal()" class="text-[#2E3192] font-bold hover:underline">Manage Courses</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON ON EVERY PAGE -->
+    <a 
+        href="https://wa.me/917448384096?text=Hello%20CSC%20Computer%20Education%20Center,%20I%20would%20like%20to%20enquire%20about%20your%20computer%20courses." 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        aria-label="Chat with CSC Computer Education Center on WhatsApp"
+        class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-3.5 rounded-full shadow-2xl shadow-emerald-900/40 transition-transform hover:scale-105 group"
+    >
+        <i data-lucide="message-circle" class="w-6 h-6 fill-white text-emerald-600"></i>
+        <span class="hidden sm:inline text-sm pr-1">WhatsApp Enquiry</span>
+    </a>
+
+    <!-- IMAGE LIGHTBOX MODAL -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-navy-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full bg-navy-900 rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+            <button onclick="closeLightbox()" aria-label="Close Preview" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-navy-950/80 text-white hover:bg-rose-600 flex items-center justify-center transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Gallery Preview" class="w-full max-h-[75vh] object-contain bg-black">
+            <div class="p-4 text-center">
+                <p id="lightbox-caption" class="font-heading font-bold text-white text-base sm:text-lg"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN COURSE & OFFER MANAGEMENT MODAL -->
+    <div id="admin-editor-modal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between mb-5">
+                <h3 id="editor-modal-title" class="font-heading font-extrabold text-xl text-navy-900">Add / Edit Course</h3>
+                <button onclick="closeEditorModal()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Course Form -->
+            <form id="course-editor-form" onsubmit="saveCourseEdit(event)" class="space-y-4">
+                <input type="hidden" id="edit-course-id">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Course Title *</label>
+                    <input type="text" id="edit-course-title" required placeholder="e.g., Python Programming" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Category *</label>
+                        <select id="edit-course-category" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                            <option value="Office & Basics">Office & Basics</option>
+                            <option value="Accounting & Design">Accounting & Design</option>
+                            <option value="Coding & Web">Coding & Web</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Course Logo / Icon</label>
+                        <select id="edit-course-icon" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 focus:outline-none">
+                            <option value="basic-pc">Windows / Basic Computer</option>
+                            <option value="ms-office">Microsoft Office</option>
+                            <option value="ms-word">Microsoft Word (W)</option>
+                            <option value="ms-excel">Microsoft Excel (X)</option>
+                            <option value="ms-ppt">Microsoft PowerPoint (P)</option>
+                            <option value="tally">Tally Accounting</option>
+                            <option value="dtp">DTP / Print Design</option>
+                            <option value="graphic">Graphic Designing</option>
+                            <option value="programming">Programming (C/C++/Python)</option>
+                            <option value="web">Web Designing (HTML/CSS/JS)</option>
+                            <option value="internet">Internet & Digital</option>
+                            <option value="advanced">Advanced Computer</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Course Description *</label>
+                    <textarea id="edit-course-desc" rows="3" required placeholder="Short summary of skills covered in this course..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none"></textarea>
+                </div>
+                <div class="pt-2 flex justify-end gap-3">
+                    <button type="button" onclick="closeEditorModal()" class="px-5 py-2.5 rounded-xl font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl font-bold bg-blue-700 hover:bg-blue-800 text-white shadow">Save Course</button>
+                </div>
+            </form>
+
+            <!-- Offer Editor Form (Hidden unless editing offers) -->
+            <form id="offer-editor-form" onsubmit="saveOfferEdit(event)" class="hidden space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Offer Highlight Tag</label>
+                    <input type="text" id="edit-offer-tag" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Promotional Headline</label>
+                    <input type="text" id="edit-offer-heading" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Promotional Description</label>
+                    <textarea id="edit-offer-subtext" rows="3" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none"></textarea>
+                </div>
+                <div class="pt-2 flex justify-end gap-3">
+                    <button type="button" onclick="closeEditorModal()" class="px-5 py-2.5 rounded-xl font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl font-bold bg-blue-700 hover:bg-blue-800 text-white shadow">Update Offer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-24 right-5 z-50 hidden bg-navy-900 text-white text-sm font-semibold px-5 py-3.5 rounded-xl shadow-xl border border-blue-400/30 flex items-center gap-2.5">
+        <i data-lucide="info" class="w-4 h-4 text-sky-400"></i>
+        <span id="toast-message">Updated successfully!</span>
+    </div>
+
+    <!-- APPLICATION JAVASCRIPT -->
+    <script>
+        // Default Course Catalog (All 12 Required Courses with Dedicated Software Logos)
+        const DEFAULT_COURSES = [
+            {
+                id: 'c1',
+                title: 'Basic Computer Course',
+                category: 'Office & Basics',
+                icon: 'basic-pc',
+                description: 'Master computer fundamentals, Windows OS, file management, keyboard typing speed, and essential everyday operations.'
+            },
+            {
+                id: 'c2',
+                title: 'MS Office',
+                category: 'Office & Basics',
+                icon: 'ms-office',
+                description: 'Complete office automation package covering Word, Excel, and PowerPoint for administrative and corporate productivity.'
+            },
+            {
+                id: 'c3',
+                title: 'Microsoft Word',
+                category: 'Office & Basics',
+                icon: 'ms-word',
+                description: 'Create professional letters, resumes, reports, tables, mail merge, and formatted business documentation.'
+            },
+            {
+                id: 'c4',
+                title: 'Microsoft Excel',
+                category: 'Office & Basics',
+                icon: 'ms-excel',
+                description: 'Learn spreadsheets, formulas, functions, data sorting, charts, pivot tables, and practical office data management.'
+            },
+            {
+                id: 'c5',
+                title: 'Microsoft PowerPoint',
+                category: 'Office & Basics',
+                icon: 'ms-ppt',
+                description: 'Design impactful academic and business presentations with slide layouts, animations, transitions, and visual charts.'
+            },
+            {
+                id: 'c6',
+                title: 'Tally',
+                category: 'Accounting & Design',
+                icon: 'tally',
+                description: 'Practical computerized accounting, ledger creation, voucher entries, inventory management, and GST billing workflows.'
+            },
+            {
+                id: 'c7',
+                title: 'DTP (Desktop Publishing)',
+                category: 'Accounting & Design',
+                icon: 'dtp',
+                description: 'Print layout design, brochures, invitations, multilingual typesetting, and publishing tools for print media.'
+            },
+            {
+                id: 'c8',
+                title: 'Graphic Designing',
+                category: 'Accounting & Design',
+                icon: 'graphic',
+                description: 'Creative logo design, posters, banners, photo editing, color theory, and digital branding essentials.'
+            },
+            {
+                id: 'c9',
+                title: 'Programming Courses',
+                category: 'Coding & Web',
+                icon: 'programming',
+                description: 'Build strong coding logic with C, C++, Python, and Java fundamentals through hands-on problem-solving.'
+            },
+            {
+                id: 'c10',
+                title: 'Web Designing',
+                category: 'Coding & Web',
+                icon: 'web',
+                description: 'Build modern, mobile-responsive websites from scratch using HTML5, CSS3, JavaScript, and UI layout principles.'
+            },
+            {
+                id: 'c11',
+                title: 'Internet & Digital Skills',
+                category: 'Office & Basics',
+                icon: 'internet',
+                description: 'Safe web browsing, professional email etiquette, cloud storage, online portals, and digital literacy.'
+            },
+            {
+                id: 'c12',
+                title: 'Advanced Computer Courses',
+                category: 'Coding & Web',
+                icon: 'advanced',
+                description: 'Specialized career-enhancing modules in advanced software applications, database concepts, and IT productivity.'
+            }
+        ];
+
+        // Custom Branded Software & Technology SVG Logos for Every Course
+        function getCourseLogoSVG(iconKey) {
+            const logos = {
+                'basic-pc': `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#0284C7"/><rect x="11" y="11" width="12" height="12" rx="2" fill="#FFF200"/><rect x="25" y="11" width="12" height="12" rx="2" fill="#FFFFFF"/><rect x="11" y="25" width="12" height="12" rx="2" fill="#FFFFFF"/><rect x="25" y="25" width="12" height="12" rx="2" fill="#FFF200"/></svg>`,
+                'ms-office': `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#EA580C"/><path d="M14 15L27 10L34 12.5V35.5L27 38L14 33L27 34.5V14.5L18 17.5V30.5L14 33V15Z" fill="white"/></svg>`,
+                'ms-word': `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#1D4ED8"/><rect x="19" y="10" width="19" height="28" rx="3" fill="#60A5FA"/><rect x="10" y="15" width="18" height="18" rx="3" fill="#1E3A8A"/><text x="19" y="29" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-weight="900" font-size="14">W</text></svg>`,
+                'ms-excel': `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#15803D"/><rect x="19" y="10" width="19" height="28" rx="3" fill="#4ADE80"/><rect x="10" y="15" width="18" height="18" rx="3" fill="#14532D"/><text x="19" y="29" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-weight="900" font-size="14">X</text></svg>`,
+                'ms-ppt': `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#C2410C"/><circle cx="28" cy="24" r="11" fill="#FB923C"/><rect x="10" y="15" width="18" height="18" rx="3" fill="#7C2D12"/><text x="19" y="29" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-weight="900" font-size="14">P</text></svg>`,
+                'tally': `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#FFF200" stroke="#F59E0B" stroke-width="2"/><rect x="10" y="11" width="28" height="7" rx="2" fill="#2E3192"/><rect x="20" y="17" width="8" height="21" rx="2" fill="#2E3192"/><circle cx="34" cy="33" r="4" fill="#16A34A"/></svg>`,
+                'dtp': `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#0F766E"/><path d="M24 11L34 25L28 36H20L14 25L24 11Z" fill="#FFF200"/><circle cx="24" cy="24" r="4" fill="#0F766E"/></svg>`,
+                'graphic': `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#312E81"/><rect x="8" y="8" width="32" height="32" rx="8" stroke="#FFF200" stroke-width="2.5"/><text x="24" y="29" text-anchor="middle" fill="#FFF200" font-family="Arial, sans-serif" font-weight="900" font-size="15">Ps</text></svg>`,
+                'programming': `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#1E293B"/><path d="M18 18L11 24L18 30M30 18L37 24L30 30M26 15L22 33" stroke="#FFF200" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+                'web': `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#E11D48"/><path d="M13 11H35L33 33L24 36L15 33L13 11Z" fill="white"/><text x="24" y="27" text-anchor="middle" fill="#E11D48" font-family="Arial, sans-serif" font-weight="900" font-size="12">&lt;/&gt;</text></svg>`,
+                'internet': `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#0369A1"/><circle cx="24" cy="24" r="12" stroke="#FFF200" stroke-width="2.5"/><ellipse cx="24" cy="24" rx="5.5" ry="12" stroke="white" stroke-width="2"/><line x1="12" y1="24" x2="36" y2="24" stroke="white" stroke-width="2"/></svg>`,
+                'advanced': `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#2E3192"/><rect x="15" y="15" width="18" height="18" rx="4" fill="#FFF200"/><circle cx="24" cy="24" r="4" fill="#2E3192"/><path d="M20 10V15M28 10V15M20 33V38M28 33V38M10 20H15M10 28H15M33 20H38M33 28H38" stroke="#FFF200" stroke-width="2.5" stroke-linecap="round"/></svg>`
+            };
+            return logos[iconKey] || logos['basic-pc'];
+        }
+
+        // State Management
+        let courses = [];
+        let activeFilter = 'All';
+        let isAdminMode = false;
+
+        // Initialize on Page Load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            loadStoredData();
+            renderCourses();
+            populateCourseDropdown();
+            lucide.createIcons();
+        });
+
+        // Load Courses & Offer Content from LocalStorage
+        function loadStoredData() {
+            try {
+                const savedCourses = localStorage.getItem('csc_courses_v2');
+                courses = savedCourses ? JSON.parse(savedCourses) : [...DEFAULT_COURSES];
+
+                const savedOffer = localStorage.getItem('csc_offer_v1');
+                if (savedOffer) {
+                    const offer = JSON.parse(savedOffer);
+                    document.getElementById('offer-banner-tag').textContent = offer.tag;
+                    document.getElementById('offer-main-heading').textContent = offer.heading;
+                    document.getElementById('offer-subtext').textContent = offer.subtext;
+                }
+            } catch (e) {
+                courses = [...DEFAULT_COURSES];
+            }
+        }
+
+        function saveCoursesToStorage() {
+            try {
+                localStorage.setItem('csc_courses_v2', JSON.stringify(courses));
+            } catch (e) {
+                console.warn('Storage unavailable');
+            }
+        }
+
+        // Render Course Cards in Yellow & White Theme with Dedicated Software Logos
+        function renderCourses() {
+            const grid = document.getElementById('courses-grid');
+            const filtered = activeFilter === 'All' 
+                ? courses 
+                : courses.filter(c => c.category === activeFilter);
+
+            grid.innerHTML = filtered.map(course => {
+                return `
+                <div class="bg-white rounded-2xl p-6 border-2 border-amber-200 hover:border-amber-400 border-t-4 border-t-[#FFF200] shadow-sm hover:shadow-xl hover:shadow-amber-500/15 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                                ${getCourseLogoSVG(course.icon)}
+                            </div>
+                            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#FFF200] border border-amber-400 text-[#2E3192]">
+                                ${course.category}
+                            </span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-lg text-slate-950 mb-2 group-hover:text-[#2E3192] transition-colors">
+                            ${escapeHTML(course.title)}
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            ${escapeHTML(course.description)}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-amber-100 flex items-center justify-between gap-2">
+                        <button onclick="enquireSpecificCourse('${escapeHTML(course.title).replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#2E3192] hover:text-amber-700 transition">
+                            <span>Enquire Course</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+
+                        ${isAdminMode ? `
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openCourseEditor('${course.id}')" class="p-1.5 rounded-lg bg-[#FFF200] text-[#2E3192] hover:bg-amber-300" title="Edit Course">
+                                    <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button onclick="deleteCourse('${course.id}')" class="p-1.5 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200" title="Delete Course">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `}).join('');
+
+            lucide.createIcons();
+        }
+
+        // Filter Courses by Category
+        function filterCourses(category) {
+            activeFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.textContent.trim() === category || (category === 'All' && btn.textContent.trim() === 'All Courses')) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-sm font-extrabold bg-[#FFF200] text-[#2E3192] border-2 border-amber-400 shadow-sm transition';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-800 hover:bg-amber-50 border border-amber-300 transition';
+                }
+            });
+            renderCourses();
+        }
+
+        // Populate Contact Form Dropdown
+        function populateCourseDropdown() {
+            const select = document.getElementById('course-select');
+            select.innerHTML = `<option value="">-- Select a Course --</option>` + 
+                courses.map(c => `<option value="${escapeHTML(c.title)}">${escapeHTML(c.title)}</option>`).join('') +
+                `<option value="Multiple Courses / Package">Multiple Courses / Package</option>`;
+        }
+
+        // Pre-select Course & Scroll to Enquiry Form
+        function enquireSpecificCourse(courseTitle) {
+            const select = document.getElementById('course-select');
+            select.value = courseTitle;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('student-name').focus();
+            }, 600);
+        }
+
+        // Handle Enquiry Form Submission
+        function handleEnquirySubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('student-name').value.trim();
+            const phone = document.getElementById('student-phone').value.trim();
+            const course = document.getElementById('course-select').value;
+            const message = document.getElementById('student-message').value.trim();
+
+            const waText = encodeURIComponent(
+                `Hello CSC Computer Education Center,\n` +
+                `*New Course Admission Enquiry*\n` +
+                `• Name: ${name}\n` +
+                `• Phone: ${phone}\n` +
+                `• Course: ${course}\n` +
+                (message ? `• Message: ${message}` : '')
+            );
+
+            const feedbackBox = document.getElementById('form-feedback');
+            const feedbackText = document.getElementById('form-feedback-text');
+            const waLink = document.getElementById('direct-wa-confirm-link');
+
+            feedbackText.textContent = `We received your enquiry for "${course}". Our team at Thirukazhukundram will contact you shortly on ${phone}.`;
+            waLink.href = `https://wa.me/917448384096?text=${waText}`;
+            feedbackBox.classList.remove('hidden');
+            lucide.createIcons();
+            showToast('Enquiry submitted successfully!');
+        }
+
+        // Send Enquiry Directly via WhatsApp
+        function sendEnquiryViaWhatsApp() {
+            const name = document.getElementById('student-name').value.trim() || 'Prospective Student';
+            const phone = document.getElementById('student-phone').value.trim() || 'Not provided';
+            const course = document.getElementById('course-select').value || 'Computer Courses';
+            const message = document.getElementById('student-message').value.trim();
+
+            const waText = encodeURIComponent(
+                `Hello CSC Computer Education Center,\n` +
+                `I would like to enquire about admission:\n` +
+                `• Name: ${name}\n` +
+                `• Phone: ${phone}\n` +
+                `• Course Interested In: ${course}\n` +
+                (message ? `• Message: ${message}` : '')
+            );
+
+            window.open(`https://wa.me/917448384096?text=${waText}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // Admin Mode Toggle & Course/Offer Management
+        function toggleAdminModal() {
+            isAdminMode = !isAdminMode;
+            const badge = document.getElementById('admin-status-badge');
+            const courseToolbar = document.getElementById('admin-course-toolbar');
+            const editOfferBtn = document.getElementById('admin-edit-offer-btn');
+
+            if (isAdminMode) {
+                badge.textContent = 'Admin Mode: ON';
+                badge.classList.add('text-amber-300', 'font-bold');
+                courseToolbar.classList.remove('hidden');
+                editOfferBtn.classList.remove('hidden');
+                showToast('Admin Mode Enabled: You can now add/edit courses & offers.');
+            } else {
+                badge.textContent = 'Admin Mode: Off';
+                badge.classList.remove('text-amber-300', 'font-bold');
+                courseToolbar.classList.add('hidden');
+                editOfferBtn.classList.add('hidden');
+                showToast('Admin Mode Disabled.');
+            }
+            renderCourses();
+        }
+
+        function openCourseEditor(courseId = null) {
+            document.getElementById('offer-editor-form').classList.add('hidden');
+            document.getElementById('course-editor-form').classList.remove('hidden');
+
+            if (courseId) {
+                const course = courses.find(c => c.id === courseId);
+                if (!course) return;
+                document.getElementById('editor-modal-title').textContent = 'Edit Course Details';
+                document.getElementById('edit-course-id').value = course.id;
+                document.getElementById('edit-course-title').value = course.title;
+                document.getElementById('edit-course-category').value = course.category;
+                document.getElementById('edit-course-icon').value = course.icon || 'monitor';
+                document.getElementById('edit-course-desc').value = course.description;
+            } else {
+                document.getElementById('editor-modal-title').textContent = 'Add New Computer Course';
+                document.getElementById('edit-course-id').value = '';
+                document.getElementById('course-editor-form').reset();
+            }
+            document.getElementById('admin-editor-modal').classList.remove('hidden');
+        }
+
+        function saveCourseEdit(event) {
+            event.preventDefault();
+            const id = document.getElementById('edit-course-id').value;
+            const title = document.getElementById('edit-course-title').value.trim();
+            const category = document.getElementById('edit-course-category').value;
+            const icon = document.getElementById('edit-course-icon').value;
+            const description = document.getElementById('edit-course-desc').value.trim();
+
+            if (id) {
+                const idx = courses.findIndex(c => c.id === id);
+                if (idx !== -1) {
+                    courses[idx] = { id, title, category, icon, description };
+                }
+                showToast('Course updated!');
+            } else {
+                courses.push({
+                    id: 'c_' + Date.now(),
+                    title,
+                    category,
+                    icon,
+                    description
+                });
+                showToast('New course added!');
+            }
+
+            saveCoursesToStorage();
+            renderCourses();
+            populateCourseDropdown();
+            closeEditorModal();
+        }
+
+        function deleteCourse(courseId) {
+            courses = courses.filter(c => c.id !== courseId);
+            saveCoursesToStorage();
+            renderCourses();
+            populateCourseDropdown();
+            showToast('Course removed.');
+        }
+
+        function resetCoursesToDefault() {
+            courses = [...DEFAULT_COURSES];
+            saveCoursesToStorage();
+            renderCourses();
+            populateCourseDropdown();
+            showToast('Course catalog restored to defaults.');
+        }
+
+        function openOfferEditor() {
+            document.getElementById('course-editor-form').classList.add('hidden');
+            document.getElementById('offer-editor-form').classList.remove('hidden');
+            document.getElementById('editor-modal-title').textContent = 'Update Special Offer Banner';
+
+            document.getElementById('edit-offer-tag').value = document.getElementById('offer-banner-tag').textContent.trim();
+            document.getElementById('edit-offer-heading').value = document.getElementById('offer-main-heading').textContent.trim();
+            document.getElementById('edit-offer-subtext').value = document.getElementById('offer-subtext').textContent.trim();
+
+            document.getElementById('admin-editor-modal').classList.remove('hidden');
+        }
+
+        function saveOfferEdit(event) {
+            event.preventDefault();
+            const tag = document.getElementById('edit-offer-tag').value.trim();
+            const heading = document.getElementById('edit-offer-heading').value.trim();
+            const subtext = document.getElementById('edit-offer-subtext').value.trim();
+
+            document.getElementById('offer-banner-tag').textContent = tag;
+            document.getElementById('offer-main-heading').textContent = heading;
+            document.getElementById('offer-subtext').textContent = subtext;
+
+            try {
+                localStorage.setItem('csc_offer_v1', JSON.stringify({ tag, heading, subtext }));
+            } catch (e) {}
+
+            closeEditorModal();
+            showToast('Special offer banner updated!');
+        }
+
+        function closeEditorModal() {
+            document.getElementById('admin-editor-modal').classList.add('hidden');
+        }
+
+        // Active navigation highlight: yellow for the clicked/current section.
+        (function setupActiveNavigation() {
+            const links = Array.from(document.querySelectorAll('#desktop-navigation a[href^="#"], #mobile-menu a[href^="#"]'));
+            const sections = Array.from(document.querySelectorAll('main section[id], body > section[id], section[id]'));
+            function setActive(hash) {
+                links.forEach(link => {
+                    const active = link.getAttribute('href') === hash;
+                    link.classList.toggle('active-nav-link', active);
+                    if (active) link.setAttribute('aria-current', 'page');
+                    else link.removeAttribute('aria-current');
+                });
+            }
+            links.forEach(link => link.addEventListener('click', () => setActive(link.getAttribute('href'))));
+            if ('IntersectionObserver' in window && sections.length) {
+                const observer = new IntersectionObserver(entries => {
+                    const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+                    if (visible) setActive('#' + visible.target.id);
+                }, { rootMargin: '-18% 0px -68% 0px', threshold: [0, .15, .35, .6] });
+                sections.forEach(section => observer.observe(section));
+            }
+            if (location.hash) setActive(location.hash);
+            else setActive('#home');
+        })();
+
+        // Mobile Menu Controls
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // Lightbox Controls
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+
+        // Branch finder: send the entered location to Google Maps search.
+        function searchCSCBranch(event) {
+            event.preventDefault();
+            const field = document.getElementById('branch-search-input');
+            const area = field ? field.value.trim() : '';
+            if (!area) return;
+            const query = 'CSC Computer Education near ' + area;
+            window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query), '_blank', 'noopener,noreferrer');
+        }
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // HTML Escaping Helper
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+    </script>
+</body>
+</html>
